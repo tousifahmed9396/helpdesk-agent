@@ -1,0 +1,9 @@
+langgraph
+langchain-google-genai
+langchain-mcp-adapters
+mcp
+chromadb
+sentence-transformers
+pytest
+python-dotenv
+httpx

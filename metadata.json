@@ -1,0 +1,6 @@
+{
+  "name": "Helpdesk Agent Workbench",
+  "description": "IT Helpdesk Triage Agent featuring a LangGraph-style multi-node workflow, MCP SQLite & retryable REST tools, RAG policy chunking experiments, and Golden Dataset evaluations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

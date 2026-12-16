@@ -1,0 +1,7 @@
+langgraph
+langchain-google-genai
+langchain-mcp-adapters
+mcp
+pytest
+python-dotenv
+httpx
