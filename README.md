@@ -46,7 +46,7 @@ python data/seed_db.py
 If you run both the interactive web console (`server.ts`) and the standalone Python codebase (`src/`), note these intentional stack differences:
 
 1. **LLM SDK & Models**:
-   - **Python (`src/agent.py`)**: Uses `langchain-google-genai` (`ChatGoogleGenerativeAI`) with `gemini-2.5-flash` and reads `GOOGLE_API_KEY`.
+   - **Python (`src/agent.py`)**: Uses `langchain-google-genai` (`ChatGoogleGenerativeAI`) with `gemini-3.5-flash-lite` and reads `GOOGLE_API_KEY`.
    - **Web App (`server.ts`)**: Uses the `@google/genai` TypeScript SDK (`ai.interactions.create`) with `gemini-3.5-flash-lite` for fast classification/probes and `gemini-4-hydrogen` (with automatic fallback) for handler replies, reading `GEMINI_API_KEY`.
 2. **LangGraph Execution & Node Order**:
    - **Python (`src/agent.py`)**: Runs LangGraph Python with edge order `START -> classify -> mcp_lookup -> retrieve -> [handler] -> END`.
