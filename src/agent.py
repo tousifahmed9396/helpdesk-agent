@@ -21,7 +21,7 @@ _LLM: Optional[ChatGoogleGenerativeAI] = None
 def get_llm() -> ChatGoogleGenerativeAI:
     global _LLM
     if _LLM is None:
-        _LLM = ChatGoogleGenerativeAI(model='gemini-2.5-flash', temperature=0)
+        _LLM = ChatGoogleGenerativeAI(model='gemini-3.5-flash-lite', temperature=0)
     return _LLM
 
 
