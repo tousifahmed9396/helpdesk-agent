@@ -51,12 +51,17 @@ def classify_ticket(text: str) -> str:
     prompt = (
         'Classify this IT support ticket into exactly one word from: '
         + ', '.join(CATEGORIES)
-        + f'.\nTicket: {text}\nAnswer with the single word only.'
+        + '.\n'
+        'Category definitions:\n'
+        '- access: logins, passwords, account lockouts, MFA/2FA tokens or security keys used to sign in, permissions, IAM roles, and 403/unauthorized errors.\n'
+        '- network: Wi-Fi, VPN, DNS, IP/Ethernet connectivity, packet loss, and TLS connection errors.\n'
+        '- hardware: specific physical computer or peripheral faults (screen, battery, keyboard, dock, monitor, fan/overheating, headset).\n'
+        '- other: software license/seat requests, security reviews for new tools or extensions, schedule/status questions, and vague requests missing specific details.\n'
+        f'Ticket: {text}\nAnswer with the single word only.'
     )
     raw = _content_to_text(get_llm().invoke(prompt).content)
     label = re.sub(r'[^a-z]', '', raw.strip().lower())
     return label if label in CATEGORIES else 'other'
-
 
 def classify_node(state: TriageState) -> dict:
     return {'category': classify_ticket(state['ticket'])}
